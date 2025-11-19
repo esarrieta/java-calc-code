@@ -34,7 +34,7 @@
         public JPanel getContentPane() {
             contentPane.setPreferredSize(new Dimension(400, 200));
             return contentPane;
-        }
+        } // end getContentPane()
 
         /**
          * The method initializeComponents creates the components for the GUI
@@ -67,7 +67,7 @@
             });
 
             contentPane = new JPanel();
-        }
+        } // end initializeComponents
 
         /**
          * The method layoutComponents formats the UI for the application
@@ -145,7 +145,7 @@
             gbc.weightx = 1.0;
             contentPane.add(Box.createHorizontalStrut(10), gbc);
 
-        }
+        } // end layoutComponents()
 
         public static void main(String[] args) {
             SwingUtilities.invokeLater(() -> {
@@ -158,8 +158,8 @@
                 frame.pack();
                 frame.setVisible(true);
             });
-        }
-    }
+        } // end main()
+    } // end SumCalc
 
     /**
      * Generic class for the sum calculation for the SumCalc class
@@ -179,5 +179,5 @@
          */
         public double addValues() {
             return valueOne.doubleValue() + valueTwo.doubleValue();
-        }
-    }
+        } // end addValues()
+    } // end GenNum

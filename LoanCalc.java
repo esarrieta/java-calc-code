@@ -37,10 +37,12 @@ public class LoanCalc extends JFrame {
      */
     public JPanel getContentPane() {
         return contentPane;
-    }
+    } // end getContentPane()
 
     /**
-     *
+     * Initializes the components of the GUI
+     * Utilizes the generic class GenNum to utilize the calculation methods for
+     * monthly and total payments: .getMonthlyPayment & .getTotalPayment
      */
     private void initializeComponents() {
         annualInterestRateLabel = new JLabel("Annual Interest Rate:");
@@ -80,7 +82,12 @@ public class LoanCalc extends JFrame {
         });
 
         contentPane = new JPanel();
-    }
+    } // end initializeComponents()
+
+    /**
+     * This method organizes the layout of the GUI
+     * Uses GridBagLayout for spacing, orientation and anchors
+     */
     private void layoutComponents() {
         contentPane.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -88,7 +95,7 @@ public class LoanCalc extends JFrame {
         gbc.insets = new Insets(2, 10, 2, 10);
 
 
-        // Maybe Row 0
+        //  Row 0
         gbc.gridx = 0; gbc.gridy = 0;
         gbc.weightx = 0.1;
         gbc.weighty = 0.1;
@@ -162,7 +169,13 @@ public class LoanCalc extends JFrame {
         gbc.weighty = 1.0;
         contentPane.add(Box.createVerticalStrut(5), gbc);
 
-    }
+    } // end layoutComponents()
+
+    /**
+     * main method to launch the GUI
+     * Look and Feel set to System to have the design change on what OS is running the
+     * application
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             try{
@@ -179,7 +192,16 @@ public class LoanCalc extends JFrame {
             frame.pack();
             frame.setVisible(true);
         });
-    }
+    } // end main()
+
+    /**
+     * Generics class that extends Number to perform the calculations for monthly and total payment
+     * Currently set to have Double be the focus for the program, but can be changed for more precise or more
+     * of an approximation of the values returned
+     * @param <T> to hold the value for Interest Rate
+     * @param <U> to hold the value of the amount of years of a loan
+     * @param <X> to hold the value of the amount of the loan
+     */
     protected class GenNum<T extends Number, U extends Number, X extends Number> extends JPanel {
         private final T interestRate;
         private final U monthLength;
@@ -191,15 +213,17 @@ public class LoanCalc extends JFrame {
             this.loanAmount = loanAmount;
         }
 
+        // Calculates the payments(monthly)
         public double getMonthlyPayment() {
             double i = (interestRate.doubleValue() / 100) / 12;
             double n = monthLength.doubleValue() * 12;
             double A = loanAmount.doubleValue();
 
             return (i * A) / (1-(Math.pow((1+i), -n)));
-        }
+        } // end getMonthlyPayment
+        // Calculates the payment(total)
         public double getTotalPayment() {
             return (monthLength.doubleValue() * 12) * getMonthlyPayment();
-        }
-    }
-}
+        } //end getTotalPayment()
+    } // end class GenNum
+} // end class LoanCalc
